@@ -851,13 +851,37 @@ button:focus-visible, textarea:focus-visible {
 
     const beforeText = editor.textContent || '';
     let inserted = false;
+    let handledByEditor = false;
+    const isEditorTarget = event => event.target === editor || (event.target instanceof Node && editor.contains(event.target));
+    const onBeforeInput = event => {
+      if (isEditorTarget(event) && event.defaultPrevented) {
+        handledByEditor = true;
+      }
+    };
+    const onInput = event => {
+      if (isEditorTarget(event)) {
+        handledByEditor = true;
+      }
+    };
+    editor.addEventListener('beforeinput', onBeforeInput);
+    window.addEventListener('beforeinput', onBeforeInput);
+    editor.addEventListener('input', onInput);
+    window.addEventListener('input', onInput);
     try {
       inserted = document.execCommand('insertText', false, text);
     } catch {
       inserted = false;
+    } finally {
+      editor.removeEventListener('beforeinput', onBeforeInput);
+      window.removeEventListener('beforeinput', onBeforeInput);
+      editor.removeEventListener('input', onInput);
+      window.removeEventListener('input', onInput);
     }
 
-    if (!inserted || (editor.textContent || '') === beforeText) {
+    const textChanged = (editor.textContent || '') !== beforeText;
+    if (handledByEditor || textChanged) {
+      inserted = true;
+    } else {
       // 降级：手动在选区插入文本节点并派发 input 事件，兼容不响应 execCommand 的编辑器。
       try {
         const beforeEvent = new InputEvent('beforeinput', {
