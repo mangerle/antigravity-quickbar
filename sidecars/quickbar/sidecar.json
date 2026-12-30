@@ -1,0 +1,10 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "Antigravity Quickbar",
+  "description": "无头后台服务：通过本地 CDP 向对话输入框注入快捷提示词按钮并持久化管理提示词",
+  "has_web_ui": false
+}

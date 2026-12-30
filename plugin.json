@@ -1,0 +1,9 @@
+{
+  "name": "antigravity-quickbar",
+  "displayName": "Antigravity Quickbar",
+  "display_name": "Antigravity Quickbar",
+  "description": "在 Antigravity 对话输入框工具栏添加快捷提示词按钮，支持保存、管理并将常用提示词一键插入光标处。",
+  "version": "0.1.0",
+  "logo": "assets/logo.svg",
+  "license": "MIT"
+}
